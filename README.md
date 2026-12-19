@@ -1,4 +1,4 @@
-# SpendOptix — Inventory Explorer
+# SpendOptix's Inventory Explorer
 
 A working inventory explorer for Indian OTT, CTV, app and web ad inventory. A planner can filter properties, see matches, and inspect how every value was derived.
 
