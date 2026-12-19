@@ -29,7 +29,7 @@ export function Drawer({ property: p, onClose, filters, budget, shortlist, onTog
 }) {
   const open = !!p;
   const saved = p ? shortlist.includes(p.id) : false;
-  const metro = p ? metroReach(p, filters) : 0;
+  const metro = p ? metroReach(p) : 0;
   const filtReach = p ? filteredReach(p, filters) : 0;
   const budgetImpr = p ? Math.round((budget / p.cpmInr) * 1000) : 0;
   const budgetReach = Math.round(budgetImpr / 3);

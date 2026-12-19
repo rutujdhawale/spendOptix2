@@ -126,7 +126,7 @@ export default function App() {
   const avgCpm = Math.round(average(filtered.map(p => p.cpmInr)));
   const medianCpm = Math.round(median(filtered.map(p => p.cpmInr)));
   const totalReach = filtered.reduce((s, p) => s + p.monthlyUsers, 0);
-  const metroReachTotal = filtered.reduce((s, p) => s + metroReach(p, applied), 0);
+  const metroReachTotal = filtered.reduce((s, p) => s + metroReach(p), 0);
 
   const selected = useMemo(() => INVENTORY.find(p => p.id === selectedId) ?? null, [selectedId]);
 
@@ -503,7 +503,7 @@ export default function App() {
                   <tbody>
                     {visible.map(p => {
                       const saved = shortlist.includes(p.id);
-                      const metro = metroReach(p, applied);
+                      const metro = metroReach(p);
                       const reach = filteredReach(p, applied);
                       const hasAudienceFilter = applied.genders.length > 0 || applied.ages.length > 0 || applied.incomes.length > 0 || (applied.geographies.includes('Top 8 metros') && !applied.geographies.includes('National'));
                       return (
